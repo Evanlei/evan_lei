@@ -84,7 +84,23 @@ export const projects: Project[] = [
       "A draft coach for Brawl Stars Ranked. Tap in picks as they happen and it suggests your best pick and ban each turn, from a model trained on Masters-level games and retrained daily.",
     stack: ["Next.js", "TypeScript", "Python", "SQLite"],
     links: [{ label: "miradraft.com", href: "https://miradraft.com" }],
-    image: { src: "/images/mira.jpg", alt: "Mira's landing page: draft coach for Brawl Stars Ranked" },
+    image: { src: "/images/mira-draft.jpg", alt: "Mira mid-draft on Hard Rock Mine: a 51% win chance and its best pick lines" },
+  },
+  {
+    id: "cues",
+    camp: "Cues",
+    name: "Cues",
+    kicker: "Hackathon",
+    date: "Nov 2026",
+    award: "HackPrinceton",
+    description:
+      "Helps special-ed teachers see who needs them next. On-device vision spots raised hands and thumbs up, and camera footage never leaves the classroom.",
+    stack: ["Next.js", "Supabase", "MediaPipe"],
+    links: [
+      { label: "cues.nyc", href: "https://cues.nyc" },
+      { label: "Code", href: "https://github.com/michelliez/cues" },
+    ],
+    image: { src: "/images/cues.jpg", alt: "The Cues homepage: know who needs you next" },
   },
   {
     id: "inko",
@@ -139,21 +155,5 @@ export const projects: Project[] = [
       src: "/images/evo.png",
       alt: "Simulator dashboard with creatures, population chart, and a live neural network",
     },
-  },
-  {
-    id: "cues",
-    camp: "Cues",
-    name: "Cues",
-    kicker: "Hackathon",
-    date: "Nov 2026",
-    award: "HackPrinceton",
-    description:
-      "Helps special-ed teachers see who needs them next. On-device vision spots raised hands and thumbs up, and camera footage never leaves the classroom.",
-    stack: ["Next.js", "Supabase", "MediaPipe"],
-    links: [
-      { label: "cues.nyc", href: "https://cues.nyc" },
-      { label: "Code", href: "https://github.com/michelliez/cues" },
-    ],
-    image: { src: "/images/cues.jpg", alt: "The Cues homepage: know who needs you next" },
   },
 ];
