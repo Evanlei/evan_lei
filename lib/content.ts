@@ -74,6 +74,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    // The repo is private, so this links only to the live site.
+    id: "mira",
+    camp: "Mira",
+    name: "Mira",
+    kicker: "Project",
+    date: "Nov 2026",
+    description:
+      "A draft coach for Brawl Stars Ranked. Tap in picks as they happen and it suggests your best pick and ban each turn, from a model trained on Masters-level games and retrained daily.",
+    stack: ["Next.js", "TypeScript", "Python", "SQLite"],
+    links: [{ label: "miradraft.com", href: "https://miradraft.com" }],
+    image: { src: "/images/mira.jpg", alt: "Mira's landing page: draft coach for Brawl Stars Ranked" },
+  },
+  {
     id: "inko",
     camp: "Inko",
     name: "Inko",
@@ -91,13 +104,13 @@ export const projects: Project[] = [
     kicker: "Project",
     date: "Oct 2026",
     description:
-      "Predicts where people will look in an ad. Mark the product, headline, and logo, then compare versions to see what an edit changes.",
-    stack: ["Python", "PyTorch", "DeepGaze"],
+      "Predicts where people will look in an ad. Mark the product, headline, and logo, score them against the campaign's priorities, then make one edit and measure what it changed.",
+    stack: ["React", "FastAPI", "PyTorch", "DeepGaze IIE", "PostgreSQL"],
     links: [
-      { label: "Live demo", href: "https://veyo-attention-studio.web.app" },
+      { label: "Live demo", href: "https://veyo-gamma.vercel.app" },
       { label: "Code", href: "https://github.com/Evanlei/Veyo" },
     ],
-    image: { src: "/images/veyo.gif", alt: "An ad beside its predicted attention heatmap" },
+    image: { src: "/images/veyo.jpg", alt: "Veyo's landing page: see what an ad makes people look at, before you change it" },
   },
   {
     id: "mochi",

@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Gochi_Hand, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const figtree = Figtree({
+// Rounded, friendly body font that sits well next to the doodle font.
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-figtree",
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+// The hand-drawn font for the name, headings, nav, and buttons.
+const gochi = Gochi_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-doodle",
   display: "swap",
 });
 
@@ -19,23 +28,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: profile.name,
-    description: "CS at Columbia. Climb the mountain to see what I've built.",
+    description: "CS at Columbia. Projects in computer vision, real-time collaboration, and music.",
     siteName: profile.name,
   },
   twitter: { card: "summary_large_image", title: profile.name },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#121411" },
-  ],
+  themeColor: "#5fa3a0",
 };
-
-// Picks climb or list view before first paint so cards never flash in the wrong layout.
-const prePaint = `(function(){var v=null;try{v=localStorage.getItem('evan-view')}catch(e){}
-var c=v?v==='climb':!matchMedia('(prefers-reduced-motion: reduce)').matches;
-var r=document.documentElement;if(c)r.classList.add('climb');r.classList.add('instant');})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -47,16 +48,15 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The pre-paint script and the clock add classes and data attributes to <html>.
-    <html lang="en" suppressHydrationWarning>
+    // The clock adds a data-sky attribute to <html> after load.
+    <html lang="en" className={`${nunito.variable} ${gochi.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: prePaint }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className={figtree.variable}>
+      <body>
         {children}
         <Analytics />
       </body>

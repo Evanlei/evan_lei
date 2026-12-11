@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import Pond from "@/components/Pond";
 
-export const metadata: Metadata = { title: "Off the trail · Evan Lei" };
+export const metadata: Metadata = { title: "Not found · Evan Lei" };
 
 export default function NotFound() {
   return (
-    <main className="not-found">
-      <section className="panel">
-        <span className="kicker">404 · Off the trail</span>
-        <h2>This path doesn&apos;t go anywhere.</h2>
-        <p>The page you&apos;re looking for isn&apos;t on the map.</p>
-        <div className="links">
-          <a href="/">Back to base camp</a>
-        </div>
-      </section>
-    </main>
+    <>
+      <Pond />
+      <main className="not-found">
+        <section className="card">
+          <h1>404</h1>
+          <p>This page doesn&apos;t exist.</p>
+          <div className="links center">
+            <a className="btn" href="/">back home</a>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
