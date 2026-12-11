@@ -84,7 +84,8 @@ void main(){
     vec3 a0=texture2D(BG,p0).rgb;
     float wm=smoothstep(-.05,.07,min(a0.g,a0.b)-a0.r);
     // the surface is never still: a slow flowing wobble on top of the waves
-    vec2 fw=vec2(fbm(uv*2.6+vec2(t*.09,t*.05)),fbm(uv*2.6+vec2(5.2,1.3)-vec2(t*.06,t*.08)))-.5;
+    vec2 fa=uv*2.6+vec2(t*.09,t*.05),fb=uv*2.6+vec2(5.2,1.3)-vec2(t*.06,t*.08);
+    vec2 fw=vec2(nz(fa)*.67+nz(fa*2.03)*.33,nz(fb)*.67+nz(fb*2.03)*.33)-.5;
     vec2 p1=vec2((css.x+fw.x*14.)/W,(css.y+fw.y*14.+S)/th);
     p1.y=abs(mod(p1.y+1.,2.)-1.);
     vec2 pr=mix(p0,p1,mix(.25,1.,wm));
@@ -96,7 +97,8 @@ void main(){
     float cs=(exp(-ca.y*10.)*.7+exp(-cb.y*13.)*.5)*(.45+.8*nz(uv*2.2+t*.04));
     col+=vec3(1.,.98,.88)*cs*.19*wm*(1.-N*.75);
     // cloud and tree shadows sliding across the pond
-    float sh=smoothstep(.45,.7,fbm(uv*1.2+vec2(t*.018,t*.011)));
+    vec2 sp=uv*1.2+vec2(t*.018,t*.011);
+    float sh=smoothstep(.3,.75,nz(sp)*.67+nz(sp*2.03)*.33);
     col*=1.-.16*sh;
     // small ripples catching the light everywhere, plus the real waves
     vec2 ga=(vec2(nz(uv*9.+vec2(t*.35,t*.2)),nz(uv*9.+vec2(3.7,8.1)-vec2(t*.25,t*.32)))-.5)*.05*wm;
@@ -196,11 +198,11 @@ export type Water = {
 
 /**
  * How much of the screen resolution the water renders at: half while it is the
- * soft code-drawn pond, full once the painted pond is in, so the painting stays
- * sharp.
+ * soft code-drawn pond. Once the painted pond is in, it matches the painting's
+ * own detail (one canvas pixel per picture pixel, up to the screen's density):
+ * drawing more pixels than the picture has costs speed and adds nothing.
  */
 const SCALE_DRAWN = 0.5;
-const SCALE_PAINTED = 1;
 /** The wave field is this fraction of the screen size, in CSS pixels. */
 const SIM_SCALE = 0.25;
 /** Wave steps per frame: more steps, faster waves. */
@@ -239,7 +241,7 @@ export function makeWater(canvas: HTMLCanvasElement, simulate = true): Water | n
   const uR = u(prog, "R"), uSC = u(prog, "SC"), uT = u(prog, "T"), uS = u(prog, "S"), uN = u(prog, "N"), uL = u(prog, "L");
   const uHT = u(prog, "HT"), uHX = u(prog, "HX"), uHON = u(prog, "HON");
   const uBG = u(prog, "BG"), uBGN = u(prog, "BGN"), uTON = u(prog, "TON"), uTN = u(prog, "TN"), uIA = u(prog, "IA");
-  let dayTex: WebGLTexture | null = null, nightTex: WebGLTexture | null = null, aspect = 1.78;
+  let dayTex: WebGLTexture | null = null, nightTex: WebGLTexture | null = null, aspect = 1.78, picW = 1;
 
   // The wave field needs half-float render targets (WebGL 2 with
   // EXT_color_buffer_float). Without them the water still draws, just still.
@@ -272,7 +274,8 @@ export function makeWater(canvas: HTMLCanvasElement, simulate = true): Water | n
 
   let scale = SCALE_DRAWN;
   const sizeCanvas = () => {
-    scale = (dayTex ? SCALE_PAINTED : SCALE_DRAWN) * Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scale = dayTex ? Math.min(dpr, Math.max(0.75, picW / Math.max(cssW, 1))) : SCALE_DRAWN * dpr;
     canvas.width = Math.round(cssW * scale);
     canvas.height = Math.round(cssH * scale);
   };
@@ -309,7 +312,7 @@ export function makeWater(canvas: HTMLCanvasElement, simulate = true): Water | n
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       if (night) nightTex = tex;
-      else { dayTex = tex; aspect = img.height / img.width; sizeCanvas(); }
+      else { dayTex = tex; aspect = img.height / img.width; picW = img.width; sizeCanvas(); }
     },
     resize(w, h) {
       cssW = w;
